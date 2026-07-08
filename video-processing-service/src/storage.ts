@@ -7,7 +7,7 @@ const storage = new Storage();
 const rawVideoBucketName = "minhtran-yt-raw-video";
 const processedVideoBucketName = "minhtran-yt-processed-video";
 
-const localRawVideoPath = "./rawVideos";
+const localRawVideoPath = "./raw-videos";
 const localProcessedVideoPath = "./processed-videos";
 
 /*
@@ -30,7 +30,7 @@ export function convertVideo(rawVideoName: string, processedVideoName: string){
                 console.log(`An error occured: ` + err.message);
                 reject(err);
             })
-            .save(`${localProcessedVideoPath}/${processedVideoBucketName}`);
+            .save(`${localProcessedVideoPath}/${processedVideoName}`);
     });
 }
 
