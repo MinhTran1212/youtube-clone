@@ -93,7 +93,7 @@ Firebase Auth               Cloud Storage
 ```text
 youtube-clone/
 │
-├── frontend/                  # Next.js application
+├── yt-web-client/                  # Next.js application
 ├── backend/                   # Express API
 ├── video-processing-service/  # Cloud Run + FFmpeg service
 │
@@ -181,6 +181,7 @@ The video processing service is packaged with Docker and deployed to Cloud Run.
 
 * Multiple video resolutions (360p, 720p, 1080p)
 * Adaptive bitrate streaming (HLS/DASH)
+* Add a title and description to videos 
 * Video thumbnails
 * Like and comment system
 * Search functionality
