@@ -7,6 +7,8 @@ import { onAuthStateChanged } from "firebase/auth";
 import { useState, useEffect } from 'react';
 import { onAuthStateChangedHelper } from "../firebase/firebase";
 import { User } from "firebase/auth";
+import upload from "./upload";
+import Upload from "./upload";
 
 function NavBar() {
   // Initialize user state
@@ -29,6 +31,9 @@ function NavBar() {
           <img className={styles.logo} src="/youtube-logo.svg" alt="YouTube Logo" />
         </span>
       </Link>
+      {
+        user && <Upload/>
+      }
       <SignIn user={user} />
     </nav>
   );
