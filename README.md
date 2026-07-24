@@ -133,25 +133,6 @@ cd youtube-clone
 npm install
 ```
 
-### Configure environment variables
-
-Create a `.env` file using `.env.example`.
-
-Example:
-
-```env
-FIREBASE_PROJECT_ID=
-FIREBASE_CLIENT_EMAIL=
-FIREBASE_PRIVATE_KEY=
-
-RAW_VIDEO_BUCKET=
-PROCESSED_VIDEO_BUCKET=
-
-PUBSUB_TOPIC=
-
-PORT=3000
-```
-
 ### Start the application
 
 ```bash
