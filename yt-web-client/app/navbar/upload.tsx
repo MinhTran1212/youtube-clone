@@ -5,21 +5,23 @@ import { uploadVideo } from "../firebase/functions";
 import styles from "./upload.module.css";
 
 export default function Upload(){
-    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.item(0);
-        if (file){
-            handleUpload(file);
+        event.target.value = "";
+
+        if (file) {
+            await handleUpload(file);
         }
     }
-const handleUpload = async (file: File) => {
-    try {
-        const response = await uploadVideo(file);
-        alert(`File uploaded successfully. Response: ${JSON.stringify(response)}`);
-    } catch (error){
-        alert(`Failed to upload file: ${error}`);
+
+    const handleUpload = async (file: File) => {
+        try {
+            const response = await uploadVideo(file);
+            alert(`File uploaded successfully. Response: ${JSON.stringify(response)}`);
+        } catch (error) {
+            alert(`Failed to upload file: ${error}`);
+        }
     }
-   const response = await uploadVideo(file);
-}
 
     return(
         <Fragment>

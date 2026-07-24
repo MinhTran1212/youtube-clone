@@ -1,6 +1,7 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, User } from "firebase/auth";
+import { getFunctions } from "firebase/functions";
 // Your web app's Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyBrL1erilKS1Nr82JB0Y7i-gHh_AvuoCMo",
@@ -12,6 +13,7 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+export const functions = getFunctions(undefined, "asia-east2");
 
 export function signInWithGoogle(){
     return signInWithPopup(auth, new GoogleAuthProvider());
