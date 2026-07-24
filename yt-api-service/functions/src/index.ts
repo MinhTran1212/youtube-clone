@@ -10,6 +10,7 @@ initializeApp();
 const firestore = new Firestore();
 const storage = new Storage();
 
+
 const rawVideoBucketName = "minhtran-yt-raw-video";
 
 export const createUser = functions
@@ -54,3 +55,21 @@ export const generateUploadUrl = onCall({region: "asia-east2",
 
   return {url, fileName};
 });
+
+const videoCollectionId = "videos";
+
+export interface Video {
+  id?: string,
+  uid?: string,
+  filename?: string,
+  status?: "processing" | "processed",
+  title?: string,
+  description?: string
+}
+
+export const getVideos = onCall({region: "asia-east2", maxInstances: 1},
+  async () => {
+    const querySnapshot =
+    await firestore.collection(videoCollectionId).limit(10).get();
+    return querySnapshot.docs.map((doc) => doc.data());
+  });
